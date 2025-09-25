@@ -2,6 +2,8 @@ const express = require('express');
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
 const cors = require('cors');
+const swaggerUi = require('swagger-ui-express');
+const swaggerSpec = require('./swagger'); // Make sure this file exists
 
 // Load environment variables from .env file
 dotenv.config();
@@ -18,6 +20,9 @@ app.use(express.json());
 mongoose.connect(dbUri)
   .then(() => console.log('Connected to MongoDB!'))
   .catch(err => console.error('Could not connect to MongoDB:', err));
+
+// Serve Swagger UI at /api-docs
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 // Routes
 // Tells Express to use the routes defined in the 'routes/index.js' file
